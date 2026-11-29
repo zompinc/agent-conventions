@@ -5,3 +5,15 @@
 set -e
 
 sh "$(dirname "$0")/../scripts/check-private-content.sh"
+
+# ShellCheck on staged shell scripts, once `pnpm install` has put it in
+# node_modules. CI runs it on every script either way.
+root=$(git rev-parse --show-toplevel)
+scripts=$(git diff --cached --name-only --diff-filter=ACM | grep -E '\.sh$|^\.githooks/' || true)
+if [ -n "$scripts" ]; then
+  if [ -e "$root/node_modules/.bin/shellcheck" ]; then
+    echo "$scripts" | (cd "$root" && xargs pnpm exec shellcheck)
+  else
+    echo "pre-commit: ShellCheck skipped; run pnpm install to check scripts here (CI checks them)." >&2
+  fi
+fi

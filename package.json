@@ -1,0 +1,8 @@
+{
+  "private": true,
+  "description": "Lint tooling for this repository's shell scripts; nothing here is shipped.",
+  "packageManager": "pnpm@12.23.0",
+  "devDependencies": {
+    "shellcheck": "4.1.0"
+  }
+}

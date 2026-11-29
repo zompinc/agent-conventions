@@ -93,6 +93,9 @@ if [ -n "$current" ] && [ ! -f "${current/#\~/$HOME}" ]; then
   current=
 fi
 xdg_ignore="${XDG_CONFIG_HOME:-$HOME/.config}/git/ignore"
+# A literal ~ on purpose: git expands it when it reads the setting, so the
+# config stays valid if the home directory moves.
+# shellcheck disable=SC2088
 if [ -z "$current" ] && [ ! -f "$xdg_ignore" ]; then
   git config --global core.excludesfile '~/.gitignore'
   echo "Configured: core.excludesfile=~/.gitignore"
