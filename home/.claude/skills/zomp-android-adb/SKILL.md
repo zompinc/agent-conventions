@@ -1,6 +1,6 @@
 ---
 name: zomp-android-adb
-description: Driving an Android phone over adb for device testing - wireless debugging and adb over TCP, keeping the screen usable, tapping through Settings with uiautomator (scripts/ui.py), running tests on the device while it is on another network, pairing and unpairing Bluetooth devices without root, reading bond and link state, and capturing logcat. Load this before using adb to control a phone, pair or unpair a Bluetooth device on it, or read its logs during a hardware test.
+description: Driving an Android phone over adb for device testing - wireless debugging and adb over TCP, keeping the screen usable, tapping through Settings with uiautomator (scripts/ui.sh), running tests on the device while it is on another network, pairing and unpairing Bluetooth devices without root, reading bond and link state, and capturing logcat. Load this before using adb to control a phone, pair or unpair a Bluetooth device on it, or read its logs during a hardware test.
 ---
 
 # Android over adb
@@ -35,7 +35,7 @@ adb can't follow the device onto another network, so run the test as a script on
 1. Dump again after every tap. Screens and dialogs change, and stale coordinates tap the wrong thing.
 1. Scroll with `input swipe`; a long list needs a find-or-scroll loop. Dialog buttons have ids `button1` (confirm) and `button2` (cancel).
 
-`scripts/ui.py` beside this file does all three: `list` prints every element with its centre, `tap "<text>"` taps the element whose text or description matches exactly, and `wait "<text>" [seconds]` waits for one to appear, such as a device in a Bluetooth scan. Set `ADB_SERIAL` first. Each call dumps the screen afresh.
+`scripts/ui.sh` beside this file (POSIX `sh`, so Git Bash, Linux and macOS) does all three: `list` prints every element with its centre, `tap "<text>"` taps the element whose text or description matches exactly, and `wait "<text>" [seconds]` waits for one to appear, such as a device in a Bluetooth scan. Set `ADB_SERIAL` first. Each call dumps the screen afresh.
 
 ## Bluetooth
 
