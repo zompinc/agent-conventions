@@ -22,3 +22,16 @@ jobs:
       # Backstop for the pre-commit hook, which a local --no-verify skips.
       - name: Check for private content
         run: sh scripts/check-private-content.sh --all
+
+      # ShellCheck, from the devDependency pnpm installs (its wrapper downloads
+      # the release binary on first run).
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        if: ${{ !env.ACT }}
+        with:
+          node-version: 22
+          cache: pnpm
+      - name: ShellCheck
+        run: |
+          pnpm install --frozen-lockfile
+          git ls-files '*.sh' .githooks | xargs pnpm exec shellcheck

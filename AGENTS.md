@@ -67,6 +67,8 @@ it is the consequence of getting it wrong, not the language, that decides.
 - Hooks are on if `git config core.hooksPath` prints `.githooks`. The bootstrap
   scripts set it; a fresh clone needs one bootstrap run.
 - Scan everything by hand with `sh scripts/check-private-content.sh --all`.
+- Run `pnpm install` once, so the hook runs ShellCheck on staged shell
+  scripts. CI runs it on all of them.
 - Commit messages carry no AI `Co-Authored-By:` trailer and no session link; the
   `commit-msg` hook rejects both. A plain "Generated with Claude Code" line is
   fine.
