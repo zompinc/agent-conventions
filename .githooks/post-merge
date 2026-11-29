@@ -13,7 +13,9 @@ export ZOMP_NO_SCHEDULE=1
 
 case "$(uname -s)" in
   MINGW* | MSYS* | CYGWIN*)
-    powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$root/bootstrap.ps1")" ;;
+    # Without PSModulePath: under a PowerShell 7 shell it lists 7's modules
+    # first, and Windows PowerShell then can't find built-ins (Get-FileHash).
+    env -u PSModulePath powershell.exe -NoProfile -ExecutionPolicy Bypass -File "$(cygpath -w "$root/bootstrap.ps1")" ;;
   *)
     bash "$root/bootstrap.sh" ;;
 esac || echo "post-merge: bootstrap failed; re-run it by hand." >&2
