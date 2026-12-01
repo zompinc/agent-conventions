@@ -31,6 +31,8 @@ Breaking changes follow the version. A public API includes CLI flags, config and
 - **Never push to `master`/`main` unless specifically instructed.** The instruction covers that one change only; the next one goes back to a topic branch.
 - Never open a PR from your fork's default branch.
 - **Commit early, commit often**: each coherent change that compiles and passes tests is its own commit. Commit before any risky multi-file transformation (mass renames, `sed`/regex over the tree, dependency refactors) so `git restore` can undo it.
+- **Bug fix: the failing test goes in its own commit, before the fix.**
+- Never `sed -i` a CRLF file: it rewrites every line ending. Use an editing tool that keeps them.
 - **Keep commit messages short.** The subject says what changed. Add a body only for a *why* the diff can't show, usually one or two lines.
 - Never run `git checkout HEAD -- <broad-glob>` while uncommitted work exists in those paths: it destroys the changes irreversibly. Scope the path tightly, or use `git stash`.
 - **History is linear; never create a merge commit.** Bring branches up to date with `git rebase` or `git pull --rebase`, never `git merge`. Flatten an existing merge commit with `git rebase <base>` before pushing.
