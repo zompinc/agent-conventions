@@ -31,6 +31,8 @@ A trap that every new test project hits, because the stack default above mandate
 
 The .NET 10 SDK stopped bridging MTP test projects through VSTest, so without this `dotnet test` fails with "Testing with VSTest target is no longer supported by Microsoft.Testing.Platform on .NET 10 SDK and later". `TestingPlatformDotnetTestSupport` is the old bridge and should be removed rather than added. Separately: `dotnet test --nologo` forwards `--nologo` to the test application, which rejects it with exit code 5 and reports "Zero tests ran" - drop the flag rather than debugging the exit code.
 
+**Under MTP, `dotnet test --filter` is gone.** Filters go after `--` and are framework-specific: TUnit takes `dotnet test -- --treenode-filter "/*/*/MyClass/*"` (assembly/namespace/class/test), xunit v3 takes `-- --filter-class "Namespace.MyClass"` or `--filter-method`. Add `--project <csproj>` when not running from the project folder.
+
 ### Global usings
 
 Declare common namespaces once per project in the `.csproj` (or a `GlobalUsings.cs` if you prefer one place across the solution) - not at the top of every file. New projects must do this from the first commit.
