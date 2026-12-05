@@ -106,7 +106,7 @@ fi
 # Daily update, for machines where a Claude session may not start for a while.
 # Skipped where cron is unavailable; set ZOMP_NO_SCHEDULE=1 to opt out.
 if [ "${ZOMP_NO_SCHEDULE:-0}" != "1" ] && command -v crontab >/dev/null 2>&1; then
-  if crontab -l 2>/dev/null | grep -Fq "update-conventions.sh"; then
+  if crontab -l 2>/dev/null | grep -F "update-conventions.sh" >/dev/null; then
     echo "Update job already scheduled."
   else
     {
