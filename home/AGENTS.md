@@ -2,6 +2,8 @@
 
 These conventions apply to all Zomp (zomp.com) projects unless a repo-level AGENTS.md overrides them.
 
+This file and the `zomp-*` skills are symlinks into zompinc/agent-conventions: edit the target, never `sed -i` the link.
+
 ## Skills
 
 Load the skill before the task it covers:

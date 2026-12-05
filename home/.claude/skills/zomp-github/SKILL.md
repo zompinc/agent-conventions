@@ -1,6 +1,6 @@
 ---
 name: zomp-github
-description: Zomp conventions for writing on GitHub - PR descriptions, issue bodies, PR, issue and review comments, and merging PRs. Covers length, closing keywords, re-reading the thread and testing claims before posting, reproducing on the latest version, searching existing issues and PRs, and cutting a patch to what the fix needs and closing cheap testing gaps before reporting upstream, cross-repo references and squash-merge. Load this before writing or posting any GitHub PR, issue, comment or review, and before merging a PR.
+description: Zomp conventions for writing on GitHub - PR descriptions, issue bodies, comments and reviews, and merging PRs. Covers length, closing keywords, re-reading threads and testing claims before posting, the checks before reporting upstream, a "To test before merging" checklist on our own PRs, cross-repo references and squash-merge. Load this before writing or posting any GitHub PR, issue, comment or review, and before merging a PR.
 ---
 
 # Zomp GitHub conventions
@@ -26,6 +26,16 @@ Before filing a bug, a feature request or a PR against someone else's project, d
 
 Only ask the user when one of the first two is impossible (no access to the latest version, a download or install they must approve), and say which. The same applies to a gap that only a purchase, new hardware or the user's own time can close. Raise it with the user on its own, saying what it needs (the part, the cost, the setup), so they can decide. Don't leave it as a caveat in the PR text.
 
+## Testing left on our own PRs
+
+On a PR to a repo we own, testing that only the user can do, or that needs hardware or a place not at hand (a device in another room, a car, a second phone), goes in the description as a checklist under "To test before merging". Each item says what to do and what should happen, specifically enough that whoever runs it later, the user or a new session, needs nothing else:
+
+```markdown
+- [ ] **Stale pairing.** Unpair the device on the phone only, then reset the device. Its log shows three failed attempts, then `waiting to pair again`, and it stops retrying.
+```
+
+Close what you cheaply can first, as above; the checklist is for what remains. A bare "not tested" list doesn't do this job: it doesn't say how to test. When an item passes, tick it, and if the run turned up something worth keeping, note it in a comment. When one fails, fix it on the branch and leave the item open until it passes.
+
 ## Length
 
 Keep PR descriptions, PR and review comments, and issue bodies as short as possible: what changed or what is broken, one line of cause, one line of fix. Leave out thanks and sign-offs, restatements of the diff, background the reader can get from the linked code, and offers to change things.
@@ -39,5 +49,7 @@ When a PR fully resolves an issue, link it with a closing keyword (`Fixes #123`)
 In a comment on one repo, refer to another repo's issue or PR as `owner/repo#123`. A bare `#123` always links to the current repo, so it silently points at the wrong thread.
 
 ## Merging
+
+Before merging, read the PR description. If a "To test before merging" item is unticked, don't merge; tell the user which items are open, and merge only if they say to merge anyway.
 
 Squash-merge PRs (`gh pr merge --squash`) unless the PR is a single commit or the user explicitly asks for a different merge strategy. Topic-branch fix-up commits ("address review", "fix typo") are noise on the default branch; one commit per PR keeps history linear and revertable. A single-commit PR can merge as-is since there is nothing to squash.

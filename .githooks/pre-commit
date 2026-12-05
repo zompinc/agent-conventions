@@ -5,6 +5,7 @@
 set -e
 
 sh "$(dirname "$0")/../scripts/check-private-content.sh"
+sh "$(dirname "$0")/../scripts/check-context-budget.sh"
 
 # ShellCheck on staged shell scripts, once `pnpm install` has put it in
 # node_modules. CI runs it on every script either way.
