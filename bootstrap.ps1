@@ -87,11 +87,27 @@ foreach ($link in $links) {
     $parent = Split-Path -Parent $dest
     if (-not (Test-Path $parent)) { New-Item -ItemType Directory -Path $parent -Force | Out-Null }
 
+    # Windows PowerShell 5.1, which the git hooks and the scheduled task run,
+    # can't create a symlink without admin even in Developer Mode, so retry
+    # through the API with the flag that allows it.
     try {
         New-Item -ItemType SymbolicLink -Path $dest -Target $link.Source | Out-Null
         Write-Host "Linked: $dest"
     } catch {
-        Write-Warning "Symlink failed ($($_.Exception.Message))."
+        $message = $_.Exception.Message
+        if (-not ('Zomp.Native' -as [type])) {
+            Add-Type -Namespace Zomp -Name Native -MemberDefinition @'
+[DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+public static extern bool CreateSymbolicLink(string link, string target, int flags);
+'@
+        }
+        # 2 = SYMBOLIC_LINK_FLAG_ALLOW_UNPRIVILEGED_CREATE
+        if ([Zomp.Native]::CreateSymbolicLink($dest, $link.Source, 2)) {
+            Write-Host "Linked: $dest"
+            $linked++
+            continue
+        }
+        Write-Warning "Symlink failed ($message)."
         Write-Warning "Falling back to copy. Re-run this script after 'git pull' to refresh."
         Write-Warning "To enable symlinks: Settings -> Privacy & Security -> For developers -> Developer Mode."
         Copy-Item $link.Source $dest -Force
