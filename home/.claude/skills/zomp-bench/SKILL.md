@@ -26,6 +26,8 @@ Use the first method that works, and record in `docs/bench.md` which ones do:
 
 Some boot ROMs hang on a hot replug or a USB reset and need real power removed. Write such findings down where the next session will look: in `docs/bench.md`.
 
+A plug or hub port resets the board only if nothing else powers it: a USB data cable to the PC feeds it 5 V and keeps it running, so put a data-only power blocker in that cable. Keep power off long enough for the board to drain (a Pi Zero 2 W needed 8 s; 3 s did not reboot it), and have the tool refuse a shorter off. Know everything a plug powers, and mark plugs that power other equipment as protected in the tool's config so no session switches them.
+
 ## Sharing the bench
 
 Several agent sessions may drive boards on one PC. They coordinate through files in `~/.claude/bench`:
@@ -54,3 +56,4 @@ When another session reports failures, match its times against yours from the sy
 - **Confirm the board is back** before a run: it enumerates with the expected USB ID, or its banner arrives. Otherwise the run's failure says nothing about the code.
 - **Log a reset's time** and what you did, so collisions can be matched later.
 - **A watcher waits for failure as well as success:** an error line, a timeout and a silent log all end the wait, not only the success line.
+- **Don't filter a watcher's output.** A `grep -v "waiting for"` once hid "waiting for a host", the line that explained the failure.
