@@ -5,7 +5,7 @@ description: ESP32 work on a bench machine - Xtensa Rust toolchains side by side
 
 # ESP32 bench work
 
-These extend `AGENTS.md`, which stays in force.
+These extend `AGENTS.md`, which stays in force. Resetting boards and sharing the bench with other sessions are in `zomp-bench`.
 
 ## Toolchains
 
