@@ -37,8 +37,8 @@ Several agent sessions may drive boards on one PC. They coordinate through files
 
 Each file's first line is the end time in ISO 8601 UTC with a `Z` (`2026-12-06T21:00:30Z`); the lines after it may say what is running. Then:
 
-1. **Before a run,** write your busy file, with an end time that covers retries (15 min, say: a 5-minute one once expired while a load was still retrying USB, and another session's hibernate hit the run), and wait while any other session's disrupt file exists.
-1. **Before a host-wide action,** wait while any other session's busy file exists, then write your disrupt file.
+1. **Before a run,** write your busy file, then check for other sessions' disrupt files. If one counts, delete your busy file, wait for it to go, and start again. Give your busy file an end time that covers retries (15 min, say: a 5-minute one once expired while a load was still retrying USB, and another session's hibernate hit the run).
+1. **Before a host-wide action,** wait while another session's disrupt file counts, then write yours, then wait while any other session's busy file counts. Writing first closes the gap in which a test could start; since a test backs off when it sees a disrupt file, the two never wait on each other.
 1. **A file counts for as long as it exists,** whatever its end time. Only one whose end time is more than 10 minutes past is stale and may be ignored. Push your own end time forward if a run goes long.
 1. **Delete your file as soon as you finish,** in the script itself, so it is deleted on failure too.
 1. **When it matters,** message the other session (`ListAgents`, `SendMessage`) instead of waiting it out.
@@ -50,9 +50,11 @@ When another session reports failures, match its times against yours from the sy
 - **Touch only your own board's ports.** Never open another board's serial port, even to look. Find yours by USB ID and serial number, not by the order ports appear.
 - **Never disable, reset or remove a device, hub or driver** that another session's board may sit behind, without asking the user. Removing your own board's driver package (`pnputil /delete-driver`) also affects everyone using it.
 - **Never write to a disk** you have not identified as the one meant for it.
+- **A shared adapter or cable** (a USB serial adapter, a cable, an SD reader moved between setups) belongs to whichever board it is wired to now. Only the user moves it: ask them, and never claim it by opening its port.
 
 ## Checking it worked
 
+- **Start capturing before the reset.** Output nobody reads at that moment is lost. Only one process can hold a serial port, so stop a logger before a flasher or loader needs the port.
 - **Confirm the board is back** before a run: it enumerates with the expected USB ID, or its banner arrives. Otherwise the run's failure says nothing about the code. For a network test, check that the host routes to the board through the right adapter (`Find-NetRoute -RemoteIPAddress <ip>` on Windows): right after joining a board's access point, Windows can still route its address out of Ethernet, and traffic silently goes nowhere.
 - **Log a reset's time** and what you did, so collisions can be matched later.
 - **A watcher waits for failure as well as success:** an error line, a timeout and a silent log all end the wait, not only the success line.
