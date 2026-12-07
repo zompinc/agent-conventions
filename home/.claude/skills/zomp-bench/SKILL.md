@@ -1,6 +1,6 @@
 ---
 name: zomp-bench
-description: Working with hardware on a shared bench machine - resetting and power-cycling boards from the gentlest method up, sharing the PC, its USB and network with other agent sessions through busy files in ~/.claude/bench, touching only your own board's ports, and checking that a reset worked. Load this before resetting, power-cycling or reflashing a board, before a test run on one, and before anything that affects the whole host (sleep or hibernate, USB hub power, driver or device changes).
+description: Working with hardware on a shared bench machine - resetting and power-cycling boards from the gentlest method up, sharing the PC, its USB and network with other agent sessions through busy files in ~/.claude/bench, touching only your own board's ports, writing a card or disk image safely (scripts/write-image.ps1), and checking that a reset worked. Load this before resetting, power-cycling or reflashing a board, before writing an image to an SD card or USB disk, before a test run on one, and before anything that affects the whole host (sleep or hibernate, USB hub power, driver or device changes).
 ---
 
 # Hardware bench work
@@ -51,6 +51,13 @@ When another session reports failures, match its times against yours from the sy
 - **Never disable, reset or remove a device, hub or driver** that another session's board may sit behind, without asking the user. Removing your own board's driver package (`pnputil /delete-driver`) also affects everyone using it.
 - **Never write to a disk** you have not identified as the one meant for it.
 - **A shared adapter or cable** (a USB serial adapter, a cable, an SD reader moved between setups) belongs to whichever board it is wired to now. Only the user moves it: ask them, and never claim it by opening its port.
+
+## Writing a card or disk image
+
+- **Identify the disk right before writing,** by bus, size and model, never by its number alone: numbers change when a reader is replugged. On Windows, `scripts/write-image.ps1` beside this file does the checks and refuses anything else (`sudo pwsh -File write-image.ps1 -Image x.img -Disk 2 -Model "SD/MMC" -Verify`). On Linux, read `lsblk -o NAME,TRAN,SIZE,MODEL` and write with `dd ... conv=fsync`.
+- **Removable media cannot be set offline on Windows,** so Windows can mount a card's partitions as soon as their table is written and lock them against the rest of the write. The script writes the partition table (the first MiB) last. Windows also moves a GPT's backup copy to the end of the card, which changes three fields of the primary header; `-Verify` allows exactly that.
+- **To change an image before writing it** (add a service, edit a boot file), loop-mount it as real root. A rootless container cannot set up loop devices. `wsl -d <distro> -u root -- sh <script>` works; pass a script file, since `wsl -- sh -c '...'` loses the inner quoting.
+- **When the board's console can't be read** (a baud rate the adapter can't reach, no display), add a one-shot service to the image that writes its results to the card's FAT partition, and read the card back on the PC.
 
 ## Checking it worked
 
