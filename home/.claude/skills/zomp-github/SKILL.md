@@ -1,6 +1,6 @@
 ---
 name: zomp-github
-description: Zomp conventions for writing on GitHub - PR descriptions, issue bodies, comments and reviews, and merging PRs. Covers length, closing keywords, re-reading threads and testing claims before posting, the checks before reporting upstream, a "To test before merging" checklist on our own PRs, cross-repo references and squash-merge. Load this before writing or posting any GitHub PR, issue, comment or review, and before merging a PR.
+description: Zomp conventions for writing on GitHub - PR descriptions, issue bodies, comments and reviews, and merging PRs. Covers length, closing keywords, re-reading threads and testing claims before posting, the checks before reporting upstream, a "To test before merging" checklist on our own PRs, one session owning a PR, cross-repo references and squash-merge. Load this before writing or posting any GitHub PR, issue, comment or review, and before pushing to or merging a PR.
 ---
 
 # Zomp GitHub conventions
@@ -35,6 +35,10 @@ On a PR to a repo we own, testing that only the user can do, or that needs hardw
 ```
 
 Close what you cheaply can first, as above; the checklist is for what remains. A bare "not tested" list doesn't do this job: it doesn't say how to test. When an item passes, tick it, and if the run turned up something worth keeping, note it in a comment. When one fails, fix it on the branch and leave the item open until it passes.
+
+## One session owns a PR
+
+When several agent sessions contribute to one PR, the session that opened it owns the branch and the description. The others send it their suggestions (`ListAgents`, `SendMessage`) instead of pushing, and it decides what goes in. Several sessions pushing to one branch race each other's force-pushes and leave edits that contradict each other for the user to reconcile.
 
 ## Length
 
