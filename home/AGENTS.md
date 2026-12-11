@@ -16,6 +16,7 @@ Load the skill before the task it covers:
 - **Rebasing**: `zomp-rebase` before any rebase or cherry-pick that rewrites a branch, and before resolving a conflict in one. Branches built on the one being rebased move with it.
 - **Hardware benches**: `zomp-bench` before resetting, power-cycling, reflashing or running a test on a board, and before sleeping or hibernating the host or changing its USB hubs or drivers. Other sessions' boards may share the PC.
 - **Explainers**: `zomp-explainer` before writing or updating a reading guide for a PR, branch, feature or codebase, and when the user asks to understand or explain work done across sessions.
+- **Machine setup**: `zomp-machine-setup` before setting up Claude Code on a new machine, and when cross-session messages are held or never arrive.
 
 ## Versioning
 
@@ -85,6 +86,10 @@ If a session link has already been published, say so and offer to remove it. Str
 ## Tangents
 
 When the user starts a new project mid-session (a new repo, library or research thread separate from the current task), hand it to a new agent session instead of doing it in this one. Open a terminal tab in the project's directory, created as a sibling of the related repos if needed, and start the agent there with a brief. On Windows Terminal: `wt -w 0 nt -d <dir> claude "<prompt>"`; `wt` splits its command line on `;`, so write the brief to a file and pass a prompt that points to it. The brief must stand alone: the goal, what is already known (with links), open questions, and which skills to load first. Note the hand-off in memory. Quick asides that take a few tool calls and no new repo stay in the current session.
+
+## Cross-session messages
+
+If a peer session does not answer, assume its messages or yours are held for approval: tell the user once instead of resending. Keep reports short enough to read in a preview; the user may have to approve each by hand.
 
 ## Android application IDs
 
