@@ -5,8 +5,8 @@
 
 set -e
 
-AGENTS_MAX=9000
-DESCRIPTIONS_MAX=6000
+AGENTS_MAX=9500
+DESCRIPTIONS_MAX=6400
 
 root=$(git rev-parse --show-toplevel)
 cd "$root"

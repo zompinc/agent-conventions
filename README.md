@@ -66,6 +66,7 @@ Force a check with `scripts/update-conventions.sh --now`. What it did is in `.gi
   - `zomp-rebase` - moving every branch stacked on a rebased one (including across worktrees), resolving conflicts from both sides' intent, checking with `range-diff` before force-pushing
   - `zomp-android-adb` - driving an Android phone over adb for device tests: tapping through Settings, Bluetooth pairing without root, keeping the screen usable
   - `zomp-esp32-bench` - ESP32 bench work: side-by-side Xtensa toolchains, ESP-IDF in its container, flaky auto-reset, UART logging and why it breaks radio links, Bluetooth Classic through esp-radio
+  - `zomp-machine-setup` - setting up Claude Code on a new machine: bootstrap, the SessionStart update hook, accepting cross-session messages, Remote Control, and a checklist
 - `home/.gemini/config/skills.json` - bridges `home/.claude/skills` into Google Antigravity (`agy`)
 - `AGENTS.md` - instructions for editing this repo, not shipped anywhere
 - `bootstrap.ps1` / `bootstrap.sh` - create the symlinks, enable this repo's hooks, and wire `core.excludesfile`
