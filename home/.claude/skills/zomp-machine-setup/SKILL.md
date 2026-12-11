@@ -87,18 +87,23 @@ See [Remote Control](https://code.claude.com/docs/en/remote-control.md).
 Never overwrite `~/.claude/settings.json`: it holds hooks, permissions and other keys. Read it, add the keys, and write it back. On macOS `python3` comes with the Command Line Tools that git already needs; Linux distros ship it. On Windows, where Python may be missing, use `/config` and `/hooks` instead.
 
 ```sh
-python3 - ~/agent-conventions <<'PY'
+python3 - '~/agent-conventions' <<'PY'
 import json, os, sys
-clone = sys.argv[1]
+clone = sys.argv[1]  # kept as typed: the hook's shell expands ~
 f = os.path.expanduser("~/.claude/settings.json")
-s = json.load(open(f)) if os.path.exists(f) else {}
+s = {}
+if os.path.exists(f):
+    with open(f) as fh:
+        s = json.load(fh)
 s["crossSessionInbound"] = "accept"
 s["remoteControlAtStartup"] = True
 starts = s.setdefault("hooks", {}).setdefault("SessionStart", [])
 if "update-conventions" not in json.dumps(starts):
     starts.append({"hooks": [{"type": "command", "timeout": 60, "async": True,
-        "command": os.path.join(clone, "scripts", "update-conventions.sh")}]})
-json.dump(s, open(f, "w"), indent=2)
+        "command": clone + "/scripts/update-conventions.sh"}]})
+with open(f, "w") as fh:
+    json.dump(s, fh, indent=2)
+    fh.write("\n")
 PY
 ```
 
