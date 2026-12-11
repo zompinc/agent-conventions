@@ -46,7 +46,7 @@ Breaking changes follow the version. A public API includes CLI flags, config and
 
 ## Scratch files
 
-Keep drafts that outlive the session (issue and PR texts, repro scripts) in `nogit/<branch>/` at the main checkout's root, not a worktree or the scratchpad. Git ignores it globally; `npm publish` and `docker build` don't.
+Keep drafts that outlive the session (issue and PR texts, repros) in the main checkout's `nogit/<branch>/`, not the scratchpad. Symlink each worktree's `nogit` to it. Git ignores it globally; `npm publish` and `docker build` don't.
 
 ## Long jobs
 
