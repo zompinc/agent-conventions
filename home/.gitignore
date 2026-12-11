@@ -21,3 +21,5 @@ desktop.ini
 
 # AI agent scratch
 .claude/worktrees/
+# No trailing slash: in a worktree it is a symlink, which git treats as a file.
+nogit
